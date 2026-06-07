@@ -18,11 +18,13 @@ while len(guessed_states) < 50:
     answer = screen.textinput(title=f"{len(guessed_states)}/50 guessed", prompt="Enter a state")
 
     if answer == "Exit":
-        for state in all_states:
-            if state not in guessed_states:
-                missed_states.append(state)
+        missed_states = [state for state in all_states if state not in guessed_states]
+        #for state in all_states:
+        #   if state not in guessed_states:
+        #        missed_states.append(state)
         new_data = pd.DataFrame(missed_states)
         new_data.to_csv("./states_to_learn.csv")
+        print("Number of state you don't know " + f"{len(missed_states)} states")
         break
 
 
